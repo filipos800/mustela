@@ -1,71 +1,62 @@
-# 🦦 Mustela
+<div align="center">
+  <img src="./share/favicon.svg" width="150">
 
-> **Engineered for the Unforgiving.** High-performance static site engine and documentation reference forged for forensic documentation and high-pressure operations. Built to deliver data when failure isn't an option.
+  # Mustela
+  *Resilient, zero-dependency static engine forged for forensic documentation and high-pressure operations.*
 
-🌐 **Official Website:** [mustela.vercel.app](https://mustela.vercel.app)  
-📖 **Documentation:** [mustela.vercel.app/doc/get-started](https://mustela.vercel.app/doc/get-started)  
-📰 **Field Reports (Blog):** [mustela.vercel.app/blog](https://mustela.vercel.app/blog)  
-📺 **Video Demonstration:** [Watch on YouTube](https://youtu.be/jJHkLPb4rk8?si=Y44YEYgpUfLiys4F)
+  [**Official Documentation**](https://mustela.vercel.app/doc/get-started) • [**Origin Story**](https://mustela.vercel.app/blog/origin-story.html)
 
-### 📦 Ecosystem Repositories (Codeberg)
+  ![Licence](https://img.shields.io/badge/license-MIT-blue.svg)
+  ![Verze](https://img.shields.io/badge/version-1.0.0-green.svg)
 
-📦 **Mustela Web (Codeberg):** [codeberg.org/mustela/web](https://codeberg.org/mustela/web)  
-⚡ **Mustela Preset Vite (Codeberg):** [codeberg.org/mustela/preset-vite](https://codeberg.org/mustela/preset-vite)  
+  **[▶ Watch the Introduction Video](https://youtu.be/jJHkLPb4rk8?si=IWRyVHPJ4-lmOrEa)**
+</div>
 
----
+## Overview
+Mustela is a lightweight Static Site Generator (SSG) that dominates in performance through its custom DSL. It is built entirely in **V (Vlang)**. 
 
-Mustela is a blazing-fast static site engine (SSG) written in the **V language**. The entire architecture is built on the principle of "reductive engineering"—no unnecessary abstractions, zero dependencies, zero tracking, just pure performance optimized for the physical limits of hardware.
+The stable version was forged over a [70-day development cycle](https://mustela.vercel.app/blog/2026-05-11-mustela-v1-release), with a relentless focus on optimization—specifically by minimizing memory allocations via pointer passing, ensuring data is never unnecessarily copied.
 
-Validated by the creator of the V language ([Alex](https://x.com/v_language/status/2053465241535557759)), who confirmed build speeds exceeding **9,000 pages per second**, Mustela is the ultimate tool for high-pressure CI/CD pipelines and massive technical documentation hubs.
+### Architectural Philosophy
+If you are interested in how Mustela achieves its performance, I have detailed the core concepts in our technical documentation. The engine is structured as a platform architecture communicating via an **event bus**, effectively implemented as an RPC system. While the underlying source code may feel like a high-performance game engine, it remains a fully robust and deterministic CLI tool.
 
-## 🎥 Video Demonstration
+🔗 [**Explore more in the Core Concepts documentation**](https://mustela.vercel.app/doc/concepts)
 
-Watch the video [**Mustela SSG Demo: 1.3MB High-Speed Vlang Engine with Parallel Pipeline**](https://youtu.be/jJHkLPb4rk8?si=Y44YEYgpUfLiys4F) to see exactly how to spin up a Mustela website on your local machine using just the pre-compiled binary.
+### Key Features
+* **Zero-Copy Pipeline:** Strictly avoids redundant memory allocations for peak performance.
+* **Unix-First:** Leverages native syscalls for sub-millisecond throughput.
+* **Deterministic:** Guaranteed output stability even in hostile, high-pressure environments.
+* **Zero-Dependency:** A single, tiny, statically linked binary. No `node_modules`, no overhead.
 
-## ⚡ The Mustela Edge
-
-- **Blazing Fast Performance:** Processes 5,000 Markdown files in 528 ms (~9,470 pages/sec).
-- **Zero-Dependency Core:** Distributed as a single, statically linked binary (~1.3 MB). No `node_modules`, no external registries.
-- **Zero-Copy Architecture:** Strictly avoids redundant memory allocations by passing raw pointers across a stateful DSL engine.
-- **Minimal Memory Footprint:** Standard builds consume around 4.8 MB RAM, eliminating the risk of memory-exhaustion attacks.
-- **Unix-First Philosophy:** Leverages native system calls (e.g., `inotify` on Linux) for zero-latency filesystem monitoring.
-- **Total Sovereignty & GDPR-Compliant:** Contains zero telemetry, analytics, or "phone-home" features. Operates 100% locally and offline.
-
-## 🛠 Quick Start
-
-Scaffold your project in under a minute:
+## Compilation
+Mustela is written in [**V (Vlang)**](https://vlang.io/). Ensure you have V language version **0.5.1** or higher installed. To build the production-ready binary, run:
 
 ```bash
-# For pure HTML/CSS with maximum simplicity (Vanilla preset)
-mustela init
-
-# For modern pipelines with Tailwind CSS, PostCSS, and Vite (Vite preset)
-mustela init -p vite
-
-# Perform a one-time build into the ./dist folder
-mustela build
-
-# Start local development mode with real-time filesystem hot-reloading
-mustela watch
+v -prod .
 ```
 
-## ⚙️ Source Code & Licensing
+## Engineering Insights & Architecture
+Mustela is designed as a platform, not just a static site generator. Its core modularity relies on an **Event Bus** architecture, ensuring that components remain decoupled and replaceable. 
 
-The core **Mustela Engine is private source**. The entire system was coded completely from scratch without a single external library or runtime framework.
+If you are diving into the source code and find the architectural choices unfamiliar, the following technical deep-dives explain the reasoning behind Mustela's structure:
 
-This approach is driven by a clear pragmatic and economic model:
+* **[Building Modular Applications with V](https://gist.github.com/filipos800/e3fd50d5d2106a566dfe9a94ec6092fe)**: An exploration of composition roots, state management, and avoiding global variables.
+* **[Architecture vs. Chaos](https://gist.github.com/filipos800/5573d95b5ebbc38638674338e681c460)**: Practical application of the Interface Segregation Principle in a high-pressure environment.
+* **[DSL Engineering: The Watchmaker's Discipline](https://gist.github.com/filipos800/3979e1ffa50012da8ceff97fa49f8e0e)**: A guide to the Lexer, Parser (Pratt method), and AST structures (Czech language; Google Translate recommended).
 
-- **Custom B2B Hardware Tuning:** The engine serves as the baseline for commercial enterprise solutions (such as Mustela Tactical Edition). Binaries are compiled and tuned directly on the client's production servers using `-march=native` and CPU-specific compiler flags to extract every microsecond of throughput.
-- **Absolute Supply-Chain Integrity:** We guarantee the complete absence of hidden telemetry, third-party vulnerabilities, or backdoors—making it ideal for forensic, air-gapped, and high-security infrastructure.
+The engine relies on a custom DSL for content manipulation, allowing for recursive template composition. Treat the codebase as a system of independent blocks—this design ensures long-term maintainability and performance.
 
-## 🤝 Contribution Policy
+## Mustela Web
 
-While the repository remains closed-source, Mustela welcomes developers who share the same extreme technical discipline. If you wish to contribute, the pipeline is entirely built on personal arrangement:
+The official Mustela website is itself a Mustela project. The source code is fully open-source and hosted on Codeberg:
 
-- **Collaboration Request:** Contact me directly. Every proposed feature and architectural alignment will be reviewed personally by the lead architect (Filip Vrba) to keep the core codebase lean and zero-bloat.
-- **Revenue Share:** If your contribution is approved and integrated into the commercial B2B offerings, an equitable revenue share from license sales will be established. True engineering skill should never work for free.
+👉 [**mustela/web (Codeberg)**](https://codeberg.org/mustela/web)
 
----
+## Getting Started
+For detailed documentation on the Mustela engine and its unique DSL, please visit the official site:
 
-Designed and maintained by Filip Vrba.  
-Mustela Engine © 2026. All rights reserved.
+👉 [**Getting Started with Mustela**](https://mustela.vercel.app/doc/get-started)
+
+
+## License
+This project is licensed under the **MIT License** - see the [LICENSE](./LICENSE) file for details.
