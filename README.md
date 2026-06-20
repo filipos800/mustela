@@ -29,7 +29,14 @@ If you are interested in how Mustela achieves its performance, I have detailed t
 * **Zero-Dependency:** A single, tiny, statically linked binary. No `node_modules`, no overhead.
 
 ## Compilation
-Mustela is written in [**V (Vlang)**](https://vlang.io/). Ensure you have V language version **0.5.1** or higher installed. To build the production-ready binary, run:
+Mustela is written in [**V (Vlang)**](https://vlang.io/).
+
+> ### ⚠️ Critical Note on Compatibility
+> Due to the rapid development cycle of the V language, syntax and internal APIs can change frequently. To ensure successful compilation, this project is currently tested against **V version 0.5.1 (commit `0c3183c`)**.
+>
+> Using newer versions of the compiler may lead to "incorrectly implements method" errors or build failures. If you encounter issues, please revert to the specified commit.
+
+To build the production-ready binary, run:
 
 ```bash
 v -prod .
